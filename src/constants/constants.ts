@@ -1,61 +1,61 @@
 export const navLinks = [
-    {id: "wines",title: "Wines"},
-    {id: "about",title: "About"},
-    {id: "cellar",title: "The Cellar"},
-    {id: "contact",title: "Contact"},
+    {id: "drinks", title: "Drinks"},
+    {id: "about", title: "About"},
+    {id: "distilling", title: "Distilling"},
+    {id: "contact", title: "Contact"},
 ]
 
-export const redWineLists = [
-    {
-    name: "Barossa Valley Shiraz",
-    country: "AU",
-    detail: "By the Glass",
-    price: "$18",
+export const drinkList = [
+  {
+    name: "Crimson 12 Single Malt",
+    country: "SC",
+    detail: "Aged Expression",
+    price: "$24",
   },
   {
-    name: "Mendoza Malbec",
-    country: "AR",
-    detail: "By the Glass",
-    price: "$16",
+    name: "Crimson Peated Reserve",
+    country: "SC",
+    detail: "Cask Strength",
+    price: "$32",
   },
   {
-    name: "Napa Valley Cabernet Sauvignon",
+    name: "Crimson 18 Double Oak",
+    country: "IE",
+    detail: "Premium Select",
+    price: "$38",
+  },
+  {
+    name: "Crimson Rye Harvest",
     country: "US",
-    detail: "750 ml",
-    price: "$68",
-  },
-  {
-    name: "Willamette Valley Pinot Noir",
-    country: "US",
-    detail: "750 ml",
-    price: "$72",
+    detail: "Small Batch",
+    price: "$22",
   },
 ];
 
-export const mocktailLists = [
+export const cocktailList = [
   {
-    name: "Crimson Berry Fizz",
+    name: "The Crimson Old Fashioned",
     country: "US",
-    detail: "By the Glass",
-    price: "$12",
+    detail: "Signature Serve",
+    price: "$18",
   },
   {
-    name: "Oak & Spice Mocktail",
+    name: "Scarlet Sour",
     country: "US",
-    detail: "By the Glass",
-    price: "$14",
+    detail: "Bartender's Choice",
+    price: "$16",
   },
   {
-    name: "Dark Cherry Sparkler",
-    country: "CA",
-    detail: "750 ml",
-    price: "$22",
+    name: "Smoked Manhattan",
+    country: "US",
+    detail: "Classic Craft",
+    price: "$20",
   },
   {
-    name: "Velvet Pomegranate",
-    country: "FR",
-    detail: "750 ml",
-    price: "$26",
+    name: "Red Velvet Highball",
+    country: "US",
+    detail: "House Special",
+    price: "$15",
   },
 ];
 
@@ -75,17 +75,17 @@ export const profileLists = [
 ];
 
 export const featureLists = [
-  "Hand-selected from premier vineyards",
-  "Aged in premium oak barrels",
-  "Rich tannins with vibrant fruit",
-  "Expertly paired with seasonal dishes",
+  "Hand-selected from premier grain sources",
+  "Aged in first-fill American oak barrels",
+  "Rich vanilla and dark fruit on the palate",
+  "Each expression crafted over a decade or more",
 ];
 
 export const goodLists = [
-  "Small-batch & estate-grown grapes",
-  "Traditional winemaking with modern craft",
-  "Sommelier-curated selections",
-  "Stories and terroir in every bottle",
+  "Small-batch, non-chill filtered production",
+  "Traditional pot still with modern precision",
+  "Master Distiller curated expressions",
+  "Every drop carries the spirit of time",
 ];
 
 export const storeInfo = {
@@ -122,37 +122,37 @@ export const socials = [
   },
 ];
 
-export const allWines = [
+export const allDrinks = [
   {
     id: 1,
-    name: "Barossa Valley Shiraz",
-    image: "/images/wine1.png",
-    title: "Bold, Dark & Unapologetically Australian",
+    name: "Crimson 12 Single Malt",
+    image: "/images/drink1.png",
+    title: "A Decade of Patience, A Lifetime of Pleasure",
     description:
-      "A powerful Shiraz with intense notes of blackberry, dark chocolate, and cracked pepper. Aged in American oak for 18 months, delivering velvety tannins and a long, spicy finish. Perfect with grilled ribeye or aged cheddar.",
+      "Twelve years of quiet maturation yield a whiskey of remarkable depth — honeyed vanilla and toasted oak on the nose, dark chocolate and dried fruit on the palate, with a long, warming finish. The perfect introduction to the Crimson character.",
   },
   {
     id: 2,
-    name: "Mendoza Malbec",
-    image: "/images/wine2.png",
-    title: "Plush Fruit, Elegant Structure",
+    name: "Crimson Peated Reserve",
+    image: "/images/drink2.png",
+    title: "Smoke, Depth & Untamed Character",
     description:
-      "Argentina’s signature red. Rich aromas of plum, violet, and vanilla from French oak aging. Medium-bodied with silky tannins and a touch of graphite on the finish. Excellent with lamb or dark chocolate desserts.",
+      "Drawn from lightly peated barley and aged in first-fill sherry casks, this expression leads with campfire smoke and sea salt before revealing sweet stone fruit and dark caramel beneath. Bold, complex, and utterly captivating.",
   },
   {
     id: 3,
-    name: "Napa Valley Cabernet Sauvignon",
-    image: "/images/wine3.png",
-    title: "Classic Oak-Aged Elegance",
+    name: "Crimson 18 Double Oak",
+    image: "/images/drink3.png",
+    title: "Twice the Oak, Twice the Elegance",
     description:
-      "A benchmark Napa Cab with deep crimson color, cassis, blackcurrant, and toasted oak notes. Full-bodied and structured with fine-grained tannins that promise excellent aging. Ideal with filet mignon or mushroom risotto.",
+      "Eighteen years in American white oak, finished in virgin French oak for an additional eighteen months. The result is a whiskey of extraordinary richness — crème brûlée, leather, black cherry, and a finish that lingers well beyond the glass.",
   },
   {
     id: 4,
-    name: "Willamette Valley Pinot Noir",
-    image: "/images/wine4.png",
-    title: "Delicate, Earthy & Profound",
+    name: "Crimson Rye Harvest",
+    image: "/images/drink4.png",
+    title: "American Spirit, Refined",
     description:
-      "Elegant Oregon Pinot Noir showcasing bright red cherry, forest floor, and subtle spice. Lightly oaked to let the terroir shine through silky tannins and vibrant acidity. Pairs beautifully with duck, salmon, or mushroom dishes.",
+      "A small-batch American rye with Crimson's signature touch of elegance. Spiced rye bread, clove, and citrus zest on the nose; a bold, peppery midpalate that gives way to caramel and toasted almond. Bottled at cask strength for full character.",
   },
 ];

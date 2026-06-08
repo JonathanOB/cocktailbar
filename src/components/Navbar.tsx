@@ -23,11 +23,11 @@ const Navbar = () => {
 
   return (
     <nav>
-        <div className="">
+        <div className="navContainer">
             <a href="#home" className='flex items-center gap-2'>
                 <Image alt='logo' src={'/images/logo.png'} width={40} height={40}/>
                 <p>
-                    Crimson Oak
+                    Crimson
                 </p>
             </a>
 

@@ -1,6 +1,10 @@
 import Navbar from "@/components/Navbar";
 import gsap from "@/lib/gsap";
 import Hero from "@/components/Hero";
+import Drinks from "@/components/Drinks";
+import About from "@/components/About";
+import HorizontalSection from "@/components/HorizontalSection";
+import Contact from "@/components/Contact";
 
 const Homepage = () => {
 
@@ -8,9 +12,10 @@ const Homepage = () => {
     <main>
       <Navbar />
       <Hero />
-      <div className="h-dvh bg-black">
-        
-      </div>
+      <Drinks />
+      <About />
+      <HorizontalSection />
+      <Contact />
     </main>
   )
 }

@@ -1,98 +1,141 @@
 "use client"
-import Image from "next/image"
-import Link from "next/link"
-import gsap from "@/lib/gsap";
 import { useGSAP } from "@gsap/react";
+import gsap from "@/lib/gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/all";
+import { useRef } from "react";
+import { useMediaQuery } from "react-responsive";
+
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const Hero = () => {
-    useGSAP(() => {
-        const heroSplit = new SplitText('.title', {type: 'chars, words'});
-        const subSplit = new SplitText('.sub', {type: 'words'});
-        const paragraphSplit = new SplitText('.subtitle', {type: 'lines'});
-        const cocktailLink = new SplitText('.cocktail-link', {type: 'lines'});
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const isMobile = useMediaQuery({ maxWidth: 767 });
 
-        heroSplit.chars.forEach((char) => char.classList.add('text-gradient'));
-        
-        gsap.from(heroSplit.chars, {
-            yPercent: 500,
-            duration: 1.8,
-            ease: 'expo.out',
-            stagger: 0.07
-        });
+  useGSAP(() => {
+    const heroSplit = new SplitText(".title", { type: "chars,words" });
+    const paragraphSplit = new SplitText(".subtitle", { type: "lines" });
 
-        gsap.from(subSplit.words, {
-            xPercent: 150,
-            opacity: 0,
-            duration: 1.8,
-            ease: 'expo.out',
-            stagger: 0.2,
-            delay: 0.6
-        });
+    heroSplit.chars.forEach((char) => char.classList.add("text-gradient"));
 
-        gsap.from(paragraphSplit.lines, {
-            opacity: 0,
-            yPercent: 100,
-            duration: 1.8,
-            ease: 'expo.out',
-            stagger: 0.1,
-            delay: 1.2
-        });
+    gsap.from(heroSplit.chars, {
+      yPercent: 100,
+      duration: 1.8,
+      ease: "expo.out",
+      stagger: 0.06,
+    });
 
-        gsap.from(cocktailLink.lines, {
-            opacity: 0,
-            yPercent: 50,
-            duration: 1.5,
-            ease: 'expo.out',
-            stagger: 0.1,
-            delay: 1.8
-        });
+    gsap.from(paragraphSplit.lines, {
+      opacity: 0,
+      yPercent: 100,
+      duration: 1.8,
+      ease: "expo.out",
+      stagger: 0.06,
+      delay: 1,
+    });
 
-        gsap.timeline({
-            scrollTrigger:{
-                trigger: "#hero",
-                start: 'top top',
-                end: "bottom top",
-                scrub: true
-            }
-        })
-        .to('.right-leaf', {y:200}, 0)
-        .to('.left-leaf', {y:-200}, 0)
+    const arrow = document.querySelector(".arrow");
+    const vid = document.querySelector(".hero-vid");
 
+    gsap.set(vid, { y: 500, x: 0 });
+
+    gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: "#hero",
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      })
+      .to(".right-leaf", { y: 200, x: 0 }, 0)
+      .to(".left-leaf", { y: -300, x: 0 }, 0)
+      .to(vid, { y: 0, x: 0 }, 0)
+      .to(arrow ?? [], { y: 200, x: 0 }, 0);
+
+    const startValue = isMobile ? "top top" : "top top";
+    const endValue = isMobile ? "150% top" : "100% top";
+
+    const video = videoRef.current;
+    if (!video) return;
+
+    const setupVideoScrub = () => {
+      const tl = gsap.timeline({
+          scrollTrigger: {
+          trigger: "#hero",     // ✅ pin the hero, not the absolute video div
+          start: startValue,
+          end: endValue,
+          scrub: true,
+          pin: true,
+          },
+      });
+
+      tl.fromTo(
+        video, {
+          currentTime: 1},
+          {currentTime: video.duration, ease: "none"});
+    };
+
+    // ✅ handles both cached (already loaded) and fresh loads
+    if (video.readyState >= 1) {
+    setupVideoScrub();
+    } else {
+    video.addEventListener("loadedmetadata", setupVideoScrub, { once: true });
+    }
 
 
     }, []);
 
-
   return (
     <>
-        <section id="hero" className="noisy">
-            <h1 className="title">CRIMSON</h1>
-            <Image className="left-leaf" src={'/images/hero-left-leaf.png'} alt="leaf" width={250} height={150} />
-            <Image className="right-leaf" src={'/images/hero-right-leaf.png'} alt="leaf" width={250} height={150} />
-        
-            <div className="body">
-                <div className="content">
-                    <div className="space-y-5 hidden md:block">
-                        <p className="sub">Rich. Elegant. Classic</p>
-                        <p className="subtitle">
-                            Sip The Spirit <br /> Of Elegance
-                        </p>
-                    </div>
+      <section id="hero" className="noisy">
+        <h1 className="title">CRIMSON</h1>
 
-                    <div className="view-cocktails">
-                        <p className="subtitle">
-                            Every cocktail on our menu is a blend of premium 
-                            ingredients, creative flair, and timeless recipes
-                            - designed to delight your senses.
-                        </p>
-                        <Link className="cocktail-link" href={'#cocktails'}>View Cocktails</Link>
-                    </div>
-                </div>
+        <img
+          src="/images/hero-left-leaf.png"
+          alt="left-leaf"
+          className="left-leaf"
+        />
+        <img
+          src="/images/hero-right-leaf.png"
+          alt="right-leaf"
+          className="right-leaf"
+        />
+
+        <div className="body">
+          <img src="/images/arrow.png" alt="arrow" className="arrow" />
+
+          <div className="content">
+            <div className="space-y-5 hidden md:block">
+              <p>Rich in Spirit. Refined by Time.</p>
+              <p className="subtitle">
+                A Whiskey Worth<br /> The Wait
+              </p>
             </div>
-        </section>
-    </>
-  )
-}
 
-export default Hero
+            <div className="view-cocktails">
+              <p className="subtitle">
+                Every bottle of Crimson is shaped by time, crafted with care, and defined by a character that lingers long after the final sip.
+              </p>
+              <a href="#cocktails">Explore Crimson</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ✅ absolute inset-0 kept — video overlays hero and scrolls with it since hero is pinned */}
+      <div className="video absolute inset-0">
+        <video
+          className="hero-vid"
+          ref={videoRef}
+          muted
+          playsInline
+          preload="auto"
+          src="/videos/grok.mp4"
+        />
+      </div>
+    </>
+  );
+};
+
+export default Hero;
